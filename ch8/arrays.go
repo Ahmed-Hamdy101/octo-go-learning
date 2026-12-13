@@ -1,28 +1,39 @@
 package main
 
-import "fmt"
+import (
+	"fmt"
+)
 
 func main() {
-	var animals [5]string
-	animals[0] = "lion"
-	animals[1] = "tiger"
-	animals[2] = "wolf"
-	animals[3] = "cow"
-	animals[4] = "elephant"
-	fmt.Println(animals)
+	animals := [5]string{"lion", "tiger", "wolf", "cow", "elephant"}
+	numbers := [2]int{9999, 2112}
 
-	// intial arrays with value
-	var goos = [2]int{9999, 2112}
-	fmt.Println(goos)
-	fmt.Println(len(animals))
+	fmt.Println("Animals:", animals)
+	fmt.Println("Numbers:", numbers)
+	fmt.Println("Animal count:", len(animals))
 
-	fmt.Println(Swap("friend"))
+	word := "friend"
+	swappedWord, err := swapTwoCharacters(word, 2, 3)
+	if err != nil {
+		fmt.Println("Swap failed:", err)
+		return
+	}
+
+	fmt.Printf("%q with characters 2 and 3 swapped is %q\n", word, swappedWord)
 }
 
-// example of array  swap I to E with word friend
-func Swap(s string) string {
-	// convert string to array
-	words := []rune(s)
-	words[2], words[3] = words[3], words[2]
-	return string(words)
+// swapTwoCharacters swaps characters identified by rune positions.
+// It returns an error when either position is outside the string.
+func swapTwoCharacters(text string, firstIndex, secondIndex int) (string, error) {
+	characters := []rune(text)
+
+	if firstIndex < 0 || firstIndex >= len(characters) {
+		return "", fmt.Errorf("character index %d is outside text length %d", firstIndex, len(characters))
+	}
+	if secondIndex < 0 || secondIndex >= len(characters) {
+		return "", fmt.Errorf("character index %d is outside text length %d", secondIndex, len(characters))
+	}
+
+	characters[firstIndex], characters[secondIndex] = characters[secondIndex], characters[firstIndex]
+	return string(characters), nil
 }
